@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retail &amp; E-Commerce Search Readiness — Search Readiness Lab</title>
+  <meta name="description" content="Checklist for retail and e-commerce advertisers preparing category pages, stock clarity, and copy guardrails for automated search.">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17857608860"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-17857608860');
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="index.html">Search Readiness Lab</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="checker.html">Self-Check</a>
+        <a href="retail.html" aria-current="page">Retail</a>
+        <a href="lead-gen.html">Lead Gen</a>
+        <a href="travel.html">Travel</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="panel">
+      <h1>Retail &amp; E-Commerce Search Playbook</h1>
+      <p class="lead">Retail sites often carry hundreds or thousands of SKUs across overlapping categories. Automated search matching performs best when category hierarchies and policy pages are clean.</p>
+
+      <h2>Landing Page Architecture</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Page Type</th>
+            <th>Good Signal</th>
+            <th>Common Pitfall</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Category pages</td>
+            <td>Clear H1, short buying summary, and links to top filters in static HTML</td>
+            <td>Empty filter grid until JavaScript fetches catalog API data</td>
+          </tr>
+          <tr>
+            <td>Product pages</td>
+            <td>Consistent title, specs, shipping, return window, and stock status</td>
+            <td>Out-of-stock SKUs still returning HTTP 200 with no alternatives</td>
+          </tr>
+          <tr>
+            <td>Policy &amp; trust pages</td>
+            <td>Dedicated return policy, warranty, shipping rates, and contact details</td>
+            <td>All footer links pointing back to the homepage</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Recommended Copy Guardrails</h2>
+      <ul>
+        <li>Exclude words that conflict with margin or brand positioning (for example: <em>cheap</em>, <em>clearance</em>, or <em>free shipping</em> if thresholds apply).</li>
+        <li>Block cart, account login, wishlist, and order-tracking paths from URL expansion.</li>
+        <li>Separate brand defense from non-brand discovery when tracking incremental return on ad spend.</li>
+      </ul>
+
+      <h2>Value Measurement Priorities</h2>
+      <ul>
+        <li>Pass accurate net order value, currency code, and transaction identifier on every purchase event.</li>
+        <li>Include server-side or offline adjustment feeds when cancellations and returns happen days after checkout.</li>
+      </ul>
+
+      <div class="actions">
+        <a class="btn" href="checker.html">Score Your Retail Setup</a>
+        <a class="btn btn-secondary" href="faq.html">Read Common Questions</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="checker.html">Self-Check</a>
+        <a href="faq.html">FAQ</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p>Independent educational demo site maintained by Wasu Sonthichai. Not affiliated with or endorsed by Google.</p>
+    </div>
+  </footer>
+</body>
+</html>

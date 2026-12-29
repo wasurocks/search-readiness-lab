@@ -1,3 +1,3 @@
-# Wasu Measurement Notes
+# Search Readiness Lab
 
-Independent personal learning site publishing short checklists for clean web analytics, consent checks, and landing page crawlability.
+Independent multi-vertical static resource hub covering landing page structure, conversion signals, and automated search guardrails across Retail, Lead Generation, and Travel.

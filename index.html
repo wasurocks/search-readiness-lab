@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wasu Web Measurement Notes — Tagging & Analytics Checklists</title>
-  <meta name="description" content="Practical, independent field notes on website analytics, event naming schemas, consent banners, and page speed diagnostics.">
+  <title>Search Readiness Lab — Multi-Vertical Landing Page & Measurement Guides</title>
+  <meta name="description" content="Audit your landing pages, conversion signals, and automated search guardrails across Retail, Lead Generation, and Travel playbooks.">
   <link rel="stylesheet" href="styles.css">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17857608860"></script>
@@ -17,54 +17,82 @@
 </head>
 <body>
   <header>
-    <div class="wrap nav">
-      <a class="brand" href="index.html">Wasu Measurement Notes</a>
+    <div class="wrap topbar">
+      <a class="brand" href="index.html">Search Readiness Lab</a>
       <nav aria-label="Main navigation">
         <a href="index.html" aria-current="page">Home</a>
-        <a href="guides.html">Checklists</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
+        <a href="checker.html">Self-Check</a>
+        <a href="retail.html">Retail</a>
+        <a href="lead-gen.html">Lead Gen</a>
+        <a href="travel.html">Travel</a>
+        <a href="faq.html">FAQ</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <h1>Practical Checklists for Clean Web Measurement</h1>
-      <p>Independent technical notes on event naming, consent signal hygiene, server-side caching headers, and verifying conversion tags without breaking page speed.</p>
-      <a class="cta" href="guides.html">Read the checklists</a>
+      <h1>Prepare Your Site for Automated Search Campaigns</h1>
+      <p>Automated search matching, generated headlines, and landing page expansion work best when your site serves clear static content, accurate conversion signals, and practical brand guardrails. Run the interactive self-check or review the playbook for your business model.</p>
+      <div class="actions">
+        <a class="btn" href="checker.html">Run the 10-Point Self-Check</a>
+        <a class="btn btn-secondary" href="glossary.html">Browse the Glossary</a>
+      </div>
     </section>
 
-    <section class="grid" aria-label="Featured topics">
+    <h2 class="section-title">Playbooks by Business Model</h2>
+    <section class="grid-3" aria-label="Vertical playbooks">
       <article class="card">
-        <h2>Event Naming Hygiene</h2>
-        <p>Keep action names consistent across web and server layers using lowercase snake_case, documented parameter types, and one owner per event.</p>
-        <a href="guides.html#event-naming">View checklist</a>
+        <h3>Retail &amp; E-Commerce</h3>
+        <p>Category-to-product page structure, clean stock and shipping text, and negative terms that prevent mismatched promotional copy.</p>
+        <a class="more" href="retail.html">Open Retail Playbook</a>
       </article>
 
       <article class="card">
-        <h2>Tag Load & Consent Checks</h2>
-        <p>Confirm that analytics and advertising tags respect consent defaults on first paint, fire only once per pageview, and avoid duplicate container loaders.</p>
-        <a href="guides.html#consent-checks">View checklist</a>
+        <h3>Lead Generation &amp; B2B</h3>
+        <p>Separate service pages for query routing, qualified-lead conversion definitions, and offline CRM feedback loops before bidding on volume.</p>
+        <a class="more" href="lead-gen.html">Open Lead Gen Playbook</a>
       </article>
 
       <article class="card">
-        <h2>Landing Page Crawlability</h2>
-        <p>Publish real HTML headings and text before JavaScript runs, keep separate About and Privacy pages, and allow crawler access in robots.txt.</p>
-        <a href="guides.html#crawlability">View checklist</a>
+        <h3>Travel &amp; Hospitality</h3>
+        <p>Destination and itinerary URL hierarchy, clear cancellation copy, seasonal term controls, and mobile page-speed fundamentals.</p>
+        <a class="more" href="travel.html">Open Travel Playbook</a>
       </article>
+    </section>
+
+    <h2 class="section-title">What Automated Search Reads on Your Site</h2>
+    <section class="grid-2" aria-label="Core evaluation pillars">
+      <div class="card">
+        <h3>1. Substantive Static HTML</h3>
+        <p>Headings, specs, pricing policies, and FAQ answers should render directly in the initial HTML response rather than waiting for client-side scripts.</p>
+      </div>
+      <div class="card">
+        <h3>2. Clear Goal Measurement</h3>
+        <p>Primary conversion actions should measure qualified business outcomes, deduplicate reloads, and stay active with consent defaults respected.</p>
+      </div>
+      <div class="card">
+        <h3>3. Distinct Destination URLs</h3>
+        <p>Dedicated pages per product category, service, or destination allow URL expansion to route visitors to the closest matching answer.</p>
+      </div>
+      <div class="card">
+        <h3>4. Editorial Guardrails</h3>
+        <p>Document excluded words, brand rules, and compliance phrasing so automatically created headlines stay accurate for every vertical.</p>
+      </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
       <div class="footer-links">
+        <a href="checker.html">Self-Check</a>
+        <a href="faq.html">FAQ</a>
+        <a href="glossary.html">Glossary</a>
         <a href="about.html">About</a>
-        <a href="guides.html">Checklists</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="contact.html">Contact</a>
       </div>
-      <p>Independent personal learning site by Wasu Sonthichai. Not affiliated with or endorsed by Google.</p>
+      <p>Independent educational demo site maintained by Wasu Sonthichai. Not affiliated with or endorsed by Google.</p>
     </div>
   </footer>
 </body>

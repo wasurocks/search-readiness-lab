@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10-Point Readiness Self-Check — Search Readiness Lab</title>
+  <meta name="description" content="Client-side interactive checklist covering conversion measurement, landing page structure, bidding readiness, and copy guardrails.">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17857608860"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-17857608860');
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="index.html">Search Readiness Lab</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="checker.html" aria-current="page">Self-Check</a>
+        <a href="retail.html">Retail</a>
+        <a href="lead-gen.html">Lead Gen</a>
+        <a href="travel.html">Travel</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <h1>10-Point Automated Search Readiness Self-Check</h1>
+      <p class="lead">Select the items currently true for your website and campaigns. Calculations run locally in your browser; no form data or personal information leaves this page.</p>
+
+      <div class="checklist-group">
+        <h2>Measurement &amp; Conversion Signals</h2>
+        <label class="check-row"><input type="checkbox" data-group="Measurement" data-gap="Verify that your primary conversion tag fires consistently on live pages."> Primary conversion actions are actively recording conversions without tag-inactive warnings.</label>
+        <label class="check-row"><input type="checkbox" data-group="Measurement" data-gap="Set default consent states before loading analytics or advertising tags."> Default consent states load before advertising tags initialize on the page.</label>
+        <label class="check-row"><input type="checkbox" data-group="Measurement" data-gap="Pass transaction IDs or lead IDs so browser reloads do not double-count."> Conversion events include unique identifiers to prevent duplicate counting on refresh.</label>
+      </div>
+
+      <div class="checklist-group">
+        <h2>Landing Pages &amp; Crawlability</h2>
+        <label class="check-row"><input type="checkbox" data-group="Pages" data-gap="Render main headings and body copy directly in initial HTML instead of an empty script shell."> Main headings, product or service details, and FAQs appear in initial static HTML.</label>
+        <label class="check-row"><input type="checkbox" data-group="Pages" data-gap="Create distinct URLs for each major product line, service, or destination."> Each major category, service, or destination has its own dedicated HTTP 200 URL.</label>
+        <label class="check-row"><input type="checkbox" data-group="Pages" data-gap="Publish standalone About, Contact, and Privacy Policy pages linked from every footer."> Standalone About, Contact, and Privacy Policy pages are linked from the site footer.</label>
+        <label class="check-row"><input type="checkbox" data-group="Pages" data-gap="Allow search and ads crawlers in robots.txt and return 404 for deleted paths."> <code>robots.txt</code> allows crawler access and missing paths return HTTP 404 instead of redirecting home.</label>
+      </div>
+
+      <div class="checklist-group">
+        <h2>Campaign Structure &amp; Guardrails</h2>
+        <label class="check-row"><input type="checkbox" data-group="Guardrails" data-gap="Align bidding goals with qualified outcomes (not low-intent micro-events)."> Smart Bidding optimizes toward qualified revenue or lead outcomes rather than pageviews.</label>
+        <label class="check-row"><input type="checkbox" data-group="Guardrails" data-gap="List excluded promotional terms and compliance restrictions before enabling text customization."> Term exclusions and messaging restrictions are documented before enabling automated copy.</label>
+        <label class="check-row"><input type="checkbox" data-group="Guardrails" data-gap="Confirm URL exclusions keep policy, login, career, and thank-you pages out of ad expansion."> URL exclusions block non-marketing pages (privacy, login, careers, confirmation pages) from expansion.</label>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="button" id="score-btn">Calculate Readiness Score</button>
+        <button class="btn btn-secondary" type="button" id="reset-btn">Clear Checks</button>
+      </div>
+
+      <div class="result-box" id="result-box" aria-live="polite" hidden>
+        <p class="result-score" id="result-score"></p>
+        <p id="result-summary"></p>
+        <ul id="result-gaps"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="checker.html">Self-Check</a>
+        <a href="faq.html">FAQ</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p>Independent educational demo site maintained by Wasu Sonthichai. Not affiliated with or endorsed by Google.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const scoreBtn = document.getElementById('score-btn');
+      const resetBtn = document.getElementById('reset-btn');
+      const box = document.getElementById('result-box');
+      const scoreEl = document.getElementById('result-score');
+      const summaryEl = document.getElementById('result-summary');
+      const gapsEl = document.getElementById('result-gaps');
+      const checks = Array.from(document.querySelectorAll('input[type="checkbox"][data-gap]'));
+
+      function clearChildren(node) {
+        while (node.firstChild) {
+          node.removeChild(node.firstChild);
+        }
+      }
+
+      scoreBtn.addEventListener('click', function () {
+        const done = checks.filter(function (c) { return c.checked; }).length;
+        const total = checks.length;
+        const missing = checks.filter(function (c) { return !c.checked; });
+
+        scoreEl.className = 'result-score ' + (done >= 8 ? 'score-ok' : done >= 5 ? 'score-warn' : 'score-risk');
+        scoreEl.textContent = done + ' / ' + total + ' checks complete';
+
+        if (done === total) {
+          summaryEl.textContent = 'All 10 readiness checks are complete. Your pages and guardrails are ready for a controlled test.';
+        } else if (done >= 7) {
+          summaryEl.textContent = 'Strong baseline. Address the remaining items below before expanding URLs or automated headlines.';
+        } else {
+          summaryEl.textContent = 'Foundational gaps remain. Prioritize active measurement and static HTML pages first.';
+        }
+
+        clearChildren(gapsEl);
+        missing.forEach(function (item) {
+          const li = document.createElement('li');
+          li.textContent = item.getAttribute('data-gap');
+          gapsEl.appendChild(li);
+        });
+
+        box.hidden = false;
+
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'readiness_check_complete', {
+            score: done,
+            max_score: total
+          });
+        }
+      });
+
+      resetBtn.addEventListener('click', function () {
+        checks.forEach(function (c) { c.checked = false; });
+        box.hidden = true;
+        clearChildren(gapsEl);
+      });
+    })();
+  </script>
+</body>
+</html>

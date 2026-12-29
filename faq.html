@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ — Search Readiness Lab</title>
+  <meta name="description" content="Answers to common questions about automated search term matching, URL expansion, static HTML crawlability, and copy guardrails.">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17857608860"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-17857608860');
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="index.html">Search Readiness Lab</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="checker.html">Self-Check</a>
+        <a href="retail.html">Retail</a>
+        <a href="lead-gen.html">Lead Gen</a>
+        <a href="travel.html">Travel</a>
+        <a href="faq.html" aria-current="page">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="panel">
+      <h1>Frequently Asked Questions</h1>
+      <dl>
+        <dt>Why do static HTML pages matter for automated search campaigns?</dt>
+        <dd>Automated crawlers and ad review systems inspect the initial HTML response. When titles, headings, and descriptions live in plain HTML, both relevance matching and policy checks work more reliably than on an empty client-side shell.</dd>
+
+        <dt>When should I exclude URLs from landing page expansion?</dt>
+        <dd>Always exclude pages that do not represent an active offering or informational guide: login screens, privacy policies, terms, career listings, internal help articles, and confirmation thank-you pages.</dd>
+
+        <dt>What is the difference between term exclusions and negative keywords?</dt>
+        <dd>Negative keywords prevent ads from entering auctions for specific user search queries. Term exclusions prevent specific words or phrases from appearing inside automatically generated headlines and descriptions.</dd>
+
+        <dt>Why does Smart Bidding need qualified conversion events first?</dt>
+        <dd>Automated query expansion follows whatever conversion action is marked primary. If the primary tag is inactive or tracks trivial pageviews, bidding cannot separate high-intent visits from accidental clicks.</dd>
+
+        <dt>Does the interactive self-check collect personal data?</dt>
+        <dd>No. The 10-point readiness check runs completely inside your browser with checkboxes only and does not ask for names, emails, or account identifiers.</dd>
+      </dl>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="checker.html">Self-Check</a>
+        <a href="faq.html">FAQ</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p>Independent educational demo site maintained by Wasu Sonthichai. Not affiliated with or endorsed by Google.</p>
+    </div>
+  </footer>
+</body>
+</html>
