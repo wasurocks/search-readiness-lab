@@ -7,4 +7,4 @@ Allow: /
 User-agent: AdsBot-Google-Mobile
 Allow: /
 
-Sitemap: https://wasurocks.github.io/wasu-measurement-notes/sitemap.xml
+Sitemap: https://wasurocks.github.io/search-readiness-lab/sitemap.xml
